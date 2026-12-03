@@ -2,7 +2,7 @@ name: Stream channel health
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "20 */6 * * *"
   workflow_dispatch:
     inputs:
       target_channel:

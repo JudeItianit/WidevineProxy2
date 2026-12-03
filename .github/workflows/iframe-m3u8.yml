@@ -1,14 +1,14 @@
 name: iframe m3u8 capture (2h)
 
 # Captures HLS (.m3u8) playlists from embed iframes (e.g. https://epiembeds.online/embed/fox-sports-1).
-# Reuses the SAME capture script and the SAME report endpoint/token as the 5-hour
+# Reuses the SAME capture script and the SAME report endpoint/token as the 4-hour
 # channel-playlist workflow (channel-playlist.yml); the only differences are the
 # 2-hour cadence and PLAYLIST_MATCH_MODE=any (matches any url ending in .m3u8, not
 # just /playlist.m3u8). The embedded m3u8 links expire ~2h30m, hence the 2h schedule.
 
 on:
   schedule:
-    - cron: "0 */2 * * *"
+    - cron: "20 */2 * * *"
   workflow_dispatch:
     inputs:
       iframe_targets:
@@ -43,10 +43,10 @@ jobs:
       PLAYLIST_CAPTURE_TIMEOUT_MS: ${{ vars.PLAYLIST_CAPTURE_TIMEOUT_MS }}
       NAVIGATION_TIMEOUT_MS: ${{ vars.NAVIGATION_TIMEOUT_MS }}
       PLAYWRIGHT_STORAGE_STATE_BASE64: ${{ secrets.PLAYWRIGHT_STORAGE_STATE_BASE64 }}
-      # Same endpoint + same token as the 5-hour channel-playlist workflow.
+      # Same endpoint + same token as the 4-hour channel-playlist workflow.
       HEALTH_REPORT_ENDPOINT: ${{ secrets.PLAYLIST_REPORT_ENDPOINT }}
       HEALTH_REPORT_TOKEN: ${{ secrets.HEALTH_REPORT_TOKEN }}
-      # Distinct path so this run never clobbers the 5-hour channel-playlist.json.
+      # Distinct path so this run never clobbers the 4-hour channel-playlist.json.
       HEALTH_REPORT_PATH: artifacts/channel-iframe-playlist.json
 
     steps:
